@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestaciones sociales · El Parche Contable</title>
+<meta name="description" content="Calcula cesantías, intereses, prima y vacaciones en Colombia.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="estilo.css">
+<script src="parametros.js"></script>
+</head>
+<body>
+<header><div class="top">
+<a href="index.html"><img src="logo.png" alt="Logo de El Parche Contable"></a>
+<div><a href="index.html"><div class="brand">El Parche Contable</div></a><div class="sub">Calculadoras contables gratis</div></div>
+<nav><a href="uvt.html">UVT</a><a href="prestaciones.html">Prestaciones</a><a href="independientes.html">Independientes</a><a href="https://elparchecontable.com">Volver al sitio</a></nav>
+</div></header>
+<main>
+<h1>Liquidación rápida de prestaciones sociales</h1>
+<p class="lead">Calcula las prestaciones causadas a una fecha de corte. Usa meses de 30 días, como el Código Sustantivo del Trabajo.</p>
+<div class="panel"><div class="form">
+<div><label for="salario">Salario básico mensual</label><input id="salario" class="money" inputmode="numeric" value="2.000.000"></div>
+<div><label for="variable">Promedio mensual de extras, recargos y comisiones</label><input id="variable" class="money" inputmode="numeric" value="0"></div>
+<div><label for="ingreso">Fecha de ingreso</label><input id="ingreso" type="date" value="2026-03-16"></div>
+<div><label for="corte">Fecha de corte o de retiro</label><input id="corte" type="date" value="2026-12-31"></div>
+<div><label for="tomadas">Días hábiles de vacaciones ya disfrutados</label><input id="tomadas" inputmode="decimal" value="0"></div>
+<div><label for="integral">¿Salario integral?</label><select id="integral"><option>No</option><option>Sí</option></select><div class="hint">El salario integral no causa cesantías, intereses ni prima.</div></div>
+</div><div id="aviso"></div><div id="res"></div></div>
+<div class="note">Cesantías e intereses: desde el 1 de enero del año de corte (o la fecha de ingreso). Prima: desde el inicio del semestre de corte (o la fecha de ingreso). Vacaciones: 15 días hábiles por cada 360 días trabajados, menos las ya disfrutadas. Normas: CST arts. 186, 249 y 306; Ley 52 de 1975; Ley 15 de 1959.</div>
+<script>
+function d360(a, b) { // ambos incluidos
+  if (b < a) return 0;
+  const last = new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth() + 1, 0)).getUTCDate();
+  const db = b.getUTCDate() === last ? 30 : Math.min(b.getUTCDate(), 30);
+  return Math.max(0, (b.getUTCFullYear() - a.getUTCFullYear()) * 360 + (b.getUTCMonth() - a.getUTCMonth()) * 30 + db - Math.min(a.getUTCDate(), 30) + 1);
+}
+const D = (s) => new Date(s + "T00:00:00Z");
+function calc() {
+  const ing = D(val("ingreso")), cor = D(val("corte")); if (isNaN(ing) || isNaN(cor)) return;
+  const y = cor.getUTCFullYear(), p = PARAM[y];
+  if (!p) { document.getElementById("res").innerHTML = `<div class="warn">La calculadora tiene valores de 2026 y 2027. Elija una fecha de corte de esos años.</div>`; return; }
+  avisoAnio(y, "aviso");
+  const sal = num("salario"), vr = num("variable"), integral = val("integral") === "Sí";
+  const tomadas = parseFloat(String(val("tomadas")).replace(",", ".")) || 0;
+  const aux = (!integral && sal <= 2 * p.smmlv) ? p.aux : 0;
+  const base = sal + vr + aux;
+  const iniCes = new Date(Math.max(ing, Date.UTC(y, 0, 1)));
+  const iniPri = new Date(Math.max(ing, Date.UTC(y, cor.getUTCMonth() < 6 ? 0 : 6, 1)));
+  const dCes = d360(iniCes, cor), dPri = d360(iniPri, cor), dTot = d360(ing, cor);
+  const ces = integral ? 0 : Math.round(base * dCes / 360);
+  const intc = integral ? 0 : Math.round(ces * dCes * 0.12 / 360);
+  const pri = integral ? 0 : Math.round(base * dPri / 360);
+  const vacCaus = dTot * 15 / 360, vacPend = Math.max(0, vacCaus - tomadas);
+  const baseVac = integral ? sal : sal + vr;
+  const vac = Math.round(baseVac / 30 * vacPend);
+  const f = (d) => d.toISOString().slice(0, 10).split("-").reverse().join("/");
+  document.getElementById("res").innerHTML = tabla([
+    fila("Auxilio de transporte en la base", pesos(aux), aux ? "Gana hasta 2 SMMLV (" + pesos(2 * p.smmlv) + ")" : (integral ? "Salario integral" : "Gana más de 2 SMMLV")),
+    fila("Base de cesantías y prima", pesos(base), "Salario + promedio variable + auxilio"),
+    fila("Cesantías", pesos(ces), integral ? "No aplica" : `${pesos(base)} × ${dCes} días ÷ 360 (desde ${f(iniCes)})`),
+    fila("Intereses sobre cesantías", pesos(intc), integral ? "No aplica" : `${pesos(ces)} × ${dCes} días × 12 % ÷ 360`),
+    fila("Prima de servicios", pesos(pri), integral ? "No aplica" : `${pesos(base)} × ${dPri} días ÷ 360 (desde ${f(iniPri)})`),
+    fila("Vacaciones pendientes", pesos(vac), `${pesos(baseVac)} ÷ 30 × ${vacPend.toLocaleString("es-CO", { maximumFractionDigits: 2 })} días (${dTot} días trabajados × 15 ÷ 360 − ${tomadas} disfrutados)`),
+    fila("TOTAL PRESTACIONES", pesos(ces + intc + pri + vac), "Sin salario pendiente ni indemnización", "big"),
+  ]);
+}
+document.querySelectorAll("input,select").forEach((e) => e.addEventListener("input", calc)); calc();
+</script>
+<div class="cta"><p><b>¿Necesitas la versión completa en Excel?</b> Los miembros de El Parche Contable tienen las plantillas con explicación paso a paso, nómina, renta, IVA, retenciones y más.</p><a class="btn" href="https://elparchecontable.com">Ver membresías</a></div>
+</main>
+<footer>Herramienta de apoyo académico y profesional. Verifica la norma vigente antes de usar los resultados. Valores actualizados al <span id="act"></span>.<br>© El Parche Contable · elparchecontable.com</footer>
+<script>document.getElementById("act").textContent = ACTUALIZADO;</script>
+</body></html>

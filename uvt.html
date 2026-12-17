@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertidor de UVT · El Parche Contable</title>
+<meta name="description" content="Convierte pesos a UVT y UVT a pesos para 2026 y 2027.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="estilo.css">
+<script src="parametros.js"></script>
+</head>
+<body>
+<header><div class="top">
+<a href="index.html"><img src="logo.png" alt="Logo de El Parche Contable"></a>
+<div><a href="index.html"><div class="brand">El Parche Contable</div></a><div class="sub">Calculadoras contables gratis</div></div>
+<nav><a href="uvt.html">UVT</a><a href="prestaciones.html">Prestaciones</a><a href="independientes.html">Independientes</a><a href="https://elparchecontable.com">Volver al sitio</a></nav>
+</div></header>
+<main>
+<h1>Convertidor de UVT</h1>
+<p class="lead">La Unidad de Valor Tributario (UVT) expresa los valores del Estatuto Tributario. Cambia cada año con la inflación.</p>
+<div class="panel"><div class="form">
+<div><label for="anio">Año</label><select id="anio"><option>2027</option><option>2026</option></select></div>
+<div><label for="pesos">Pesos a convertir</label><input id="pesos" class="money" inputmode="numeric" value="10.000.000"></div>
+<div><label for="uvts">UVT a convertir</label><input id="uvts" inputmode="decimal" value="1.400"><div class="hint">Use coma para decimales.</div></div>
+</div><div id="aviso"></div><div id="res"></div></div>
+<h2>Cifras más usadas</h2>
+<div class="panel"><div id="tabla"></div></div>
+<script>
+const COMUNES = [["Sanción mínima (art. 639)", 10], ["Base de retención por compras (Decreto 572 de 2025)", 10], ["Base de retención por servicios (Decreto 572 de 2025)", 2],
+ ["Base de retención por salarios (art. 383)", 95], ["Ingresos para declarar renta, persona natural", 1400], ["Patrimonio bruto para declarar renta", 4500],
+ ["Renta exenta de trabajo: tope anual (art. 206)", 790], ["Límite de deducciones y exentas: tope anual (art. 336)", 1340],
+ ["Tope de ingresos para no ser responsable de IVA (art. 437)", 3500], ["Tope de ingresos del Régimen Simple (art. 905)", 100000]];
+function calc() {
+  const y = val("anio"), u = PARAM[y].uvt; avisoAnio(y, "aviso");
+  const p = num("pesos"), n = parseFloat(String(document.getElementById("uvts").value).replace(/\./g, "").replace(",", ".")) || 0;
+  document.getElementById("res").innerHTML = tabla([
+    fila("UVT " + y, pesos(u)),
+    fila(pesos(p) + " en UVT", (p / u).toLocaleString("es-CO", { maximumFractionDigits: 2 }) + " UVT", pesos(p) + " ÷ " + pesos(u)),
+    fila(n.toLocaleString("es-CO") + " UVT en pesos", pesos(n * u), n.toLocaleString("es-CO") + " × " + pesos(u) + " = " + pesos(n * u), "total"),
+    fila("Redondeado (art. 868 ET)", pesos(redondeo868(n * u)), "Al múltiplo de mil, cien o diez más cercano según el valor"),
+  ]);
+  document.getElementById("tabla").innerHTML = `<table><tr><th>Concepto</th><th style="text-align:right">UVT</th><th style="text-align:right">2026</th><th style="text-align:right">2027</th></tr>` +
+    COMUNES.map(([c, k]) => `<tr><td>${c}</td><td class="v">${k.toLocaleString("es-CO")}</td><td class="v">${pesos(redondeo868(k * PARAM[2026].uvt))}</td><td class="v">${pesos(redondeo868(k * PARAM[2027].uvt))}</td></tr>`).join("") + "</table>";
+}
+document.querySelectorAll("input,select").forEach((e) => e.addEventListener("input", calc)); calc();
+</script>
+<div class="cta"><p><b>¿Necesitas la versión completa en Excel?</b> Los miembros de El Parche Contable tienen las plantillas con explicación paso a paso, nómina, renta, IVA, retenciones y más.</p><a class="btn" href="https://elparchecontable.com">Ver membresías</a></div>
+</main>
+<footer>Herramienta de apoyo académico y profesional. Verifica la norma vigente antes de usar los resultados. Valores actualizados al <span id="act"></span>.<br>© El Parche Contable · elparchecontable.com</footer>
+<script>document.getElementById("act").textContent = ACTUALIZADO;</script>
+</body></html>

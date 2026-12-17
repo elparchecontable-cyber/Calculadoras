@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguridad social de independientes · El Parche Contable</title>
+<meta name="description" content="Calcula IBC, salud, pensión y ARL de contratistas en Colombia.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="estilo.css">
+<script src="parametros.js"></script>
+</head>
+<body>
+<header><div class="top">
+<a href="index.html"><img src="logo.png" alt="Logo de El Parche Contable"></a>
+<div><a href="index.html"><div class="brand">El Parche Contable</div></a><div class="sub">Calculadoras contables gratis</div></div>
+<nav><a href="uvt.html">UVT</a><a href="prestaciones.html">Prestaciones</a><a href="independientes.html">Independientes</a><a href="https://elparchecontable.com">Volver al sitio</a></nav>
+</div></header>
+<main>
+<h1>Seguridad social de independientes</h1>
+<p class="lead">Calcula los aportes de un contratista por prestación de servicios o de un trabajador por cuenta propia, para un contrato o fuente de ingreso.</p>
+<div class="panel"><div class="form">
+<div><label for="anio">Año de los ingresos</label><select id="anio"><option>2027</option><option>2026</option></select></div>
+<div><label for="mes">Mes de los ingresos</label><select id="mes"></select></div>
+<div><label for="tipo">Tipo de ingreso</label><select id="tipo"><option>Contrato de prestación de servicios</option><option>Cuenta propia</option></select></div>
+<div><label for="valor">Valor mensual sin IVA</label><input id="valor" class="money" inputmode="numeric" value="4.500.000"></div>
+<div><label for="costos">Costos y gastos del mes (solo cuenta propia)</label><input id="costos" class="money" inputmode="numeric" value="0"></div>
+<div><label for="riesgo">Clase de riesgo ARL</label><select id="riesgo"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div><label for="masmes">¿El contrato dura más de un mes?</label><select id="masmes"><option>Sí</option><option>No</option></select></div>
+</div><div id="aviso"></div><div id="res"></div></div>
+<div class="note">IBC = 40 % del valor sin IVA (cuenta propia: 40 % de ingresos menos costos). Mínimo 1 SMMLV y máximo 25 SMMLV. Salud 12,5 %, pensión 16 %, Fondo de Solidaridad desde 4 SMMLV, ARL según el riesgo (IV y V la paga el contratante). Los aportes se pagan mes vencido. Si tiene varios contratos, el IBC se suma: use la plantilla completa en Excel.</div>
+<script>
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+document.getElementById("mes").innerHTML = MESES.map((m, i) => `<option value="${i}">${m}</option>`).join("");
+const ARL = [0.00522, 0.01044, 0.02436, 0.0435, 0.0696];
+const FSP = [[20.000001, .02, .03], [19, .018, .028], [18, .016, .025], [17, .014, .025], [16, .012, .025], [11, .01, .025], [7, .01, .018], [4, .01, .015]];
+const F_LEY2381 = Date.UTC(2027, 3, 1); // Corte Constitucional, Sentencia C-264 de 2026
+function calc() {
+  const y = +val("anio"), p = PARAM[y]; avisoAnio(y, "aviso");
+  const per = Date.UTC(y, +val("mes"), 1), sm = p.smmlv;
+  const v = num("valor"), c = val("tipo") === "Cuenta propia" ? num("costos") : 0, rk = +val("riesgo"), masmes = val("masmes") === "Sí";
+  const ibc40 = Math.max(0, v - c) * 0.4;
+  const oblig = v >= sm;
+  const ibc = Math.ceil(Math.round(Math.min(25 * sm, Math.max(sm, ibc40)) * 1e6) / 1e6);
+  const reg = per >= F_LEY2381 ? 2 : 1;
+  let fp = 0; for (const [lo, a, b] of FSP) { if (ibc / sm >= lo) { fp = reg === 1 ? a : b; break; } }
+  const sal = ceilTo(ibc * 0.125, 100), pen = ceilTo(ibc * 0.16, 100), fsp = ceilTo(ibc * fp, 100);
+  const arlTot = (masmes || rk >= 4) ? ceilTo(ibc * ARL[rk - 1], 100) : 0;
+  const arl = rk <= 3 ? arlTot : 0;
+  const tot = sal + pen + fsp + arl;
+  const nombreMes = MESES[+val("mes")];
+  const pago = MESES[(+val("mes") + 1) % 12] + " de " + (+val("mes") === 11 ? y + 1 : y);
+  document.getElementById("res").innerHTML = (oblig ? "" : `<div class="warn">Sus ingresos del mes son menores a 1 SMMLV (${pesos(sm)}): no está obligado a cotizar. Abajo verá la cotización voluntaria sobre 1 SMMLV.</div>`) + tabla([
+    fila("40 % del ingreso neto", pesos(ibc40), `(${pesos(v)}${c ? " − " + pesos(c) : ""}) × 40 %`),
+    fila("IBC a cotizar", pesos(ibc), "Mínimo 1 SMMLV, máximo 25 SMMLV, al peso superior", "total"),
+    fila("Salud (12,5 %)", pesos(sal), "Al múltiplo de $100 superior"),
+    fila("Pensión (16 %)", pesos(pen), ""),
+    fila("Fondo de Solidaridad Pensional", pesos(fsp), fp ? `${(fp * 100).toLocaleString("es-CO")} % (${reg === 2 ? "Ley 2381 de 2024" : "Ley 100 de 1993"})` : "No aplica: IBC menor a 4 SMMLV"),
+    fila("ARL a su cargo", pesos(arl), rk >= 4 ? `Riesgo ${rk}: la paga el contratante (${pesos(arlTot)})` : (arl ? `Riesgo ${rk}: ${(ARL[rk - 1] * 100).toLocaleString("es-CO")} %` : "No aplica: contrato de un mes o menos")),
+    fila("TOTAL A PAGAR EN LA PILA", pesos(tot), `Ingresos de ${nombreMes} de ${y}, se pagan en ${pago}`, "big"),
+    fila("Le queda después de aportes", pesos(v - tot), "Antes de retención en la fuente"),
+  ]);
+}
+document.querySelectorAll("input,select").forEach((e) => e.addEventListener("input", calc)); calc();
+</script>
+<div class="cta"><p><b>¿Necesitas la versión completa en Excel?</b> Los miembros de El Parche Contable tienen las plantillas con explicación paso a paso, nómina, renta, IVA, retenciones y más.</p><a class="btn" href="https://elparchecontable.com">Ver membresías</a></div>
+</main>
+<footer>Herramienta de apoyo académico y profesional. Verifica la norma vigente antes de usar los resultados. Valores actualizados al <span id="act"></span>.<br>© El Parche Contable · elparchecontable.com</footer>
+<script>document.getElementById("act").textContent = ACTUALIZADO;</script>
+</body></html>
