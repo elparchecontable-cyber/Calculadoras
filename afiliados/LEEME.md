@@ -1,6 +1,6 @@
 # Zona de afiliados de El Parche Contable
 
-Página con inicio de sesión donde cada afiliado abre solo el material de su plan: Gratis, Estudiante o Profesional. Es una versión de prueba y todavía no está publicada.
+Página con inicio de sesión donde cada afiliado abre solo el material de su plan: Gratis, Estudiante o Profesional. Es una versión de prueba, en el proyecto de Firebase `afiliados-parche-contable`.
 
 ## Cómo protege el material
 
@@ -21,14 +21,14 @@ No se publica en GitHub Pages porque sus condiciones no permiten negocios en lí
 1. En <https://console.firebase.google.com> crea un proyecto en el plan Spark (gratis).
 2. En **Authentication**, activa «Correo electrónico/contraseña». En la política de contraseñas, exige 8 caracteres.
 3. En **Firestore Database**, crea la base de datos `(default)`, edición Standard, en modo de producción.
-4. Agrega una aplicación web al proyecto y marca Firebase Hosting.
-5. Publica desde esta carpeta:
+4. Abre Cloud Shell (el ícono de terminal de la consola de Firebase), descarga este repositorio y publica:
    ```
-   npx firebase-tools login
-   npx firebase-tools deploy --only firestore,hosting --project ID-DEL-PROYECTO
+   git clone https://github.com/elparchecontable-cyber/calculadoras.git
+   bash calculadoras/afiliados/publicar.sh
    ```
-6. Abre la página, crea tu cuenta y confirma tu correo.
-7. En **Authentication > Usuarios**, copia tu «UID». En **Firestore**, crea la colección `admins` con un documento cuyo ID sea ese UID (sin campos). Al volver a entrar verás «Afiliados» y «Publicar».
+   Para publicar cambios después: `git -C calculadoras pull` y otra vez `publicar.sh`.
+5. Abre la página, crea tu cuenta y confirma tu correo.
+6. En **Authentication > Usuarios**, copia tu «UID». En **Firestore**, crea la colección `admins` con un documento cuyo ID sea ese UID (sin campos). Al volver a entrar verás «Afiliados» y «Publicar».
 
 ## Uso diario
 
