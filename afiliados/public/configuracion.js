@@ -1,7 +1,7 @@
 // Datos que se muestran a los afiliados. No pongas aquí claves ni archivos: esta página es pública.
 export const CONFIG = {
-  nequi: "", // número o llave de Nequi para pagar, por ejemplo "300 000 0000"
-  whatsapp: "", // número para recibir comprobantes, solo dígitos con indicativo: "573000000000"
+  nequi: "301 339 2970", // número para pagar
+  whatsapp: "573013392970", // número para recibir comprobantes, solo dígitos con indicativo
   politicaDatos: "", // enlace a la política de datos publicada
   sitio: "https://elparchecontable.com",
 };
