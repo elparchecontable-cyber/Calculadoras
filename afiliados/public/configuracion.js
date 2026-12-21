@@ -9,7 +9,7 @@ export const CONFIG = {
 export const PLANES = {
   gratis: { nombre: "Gratis", precio: 0, incluye: "Boletín tributario y plantillas de muestra" },
   estudiante: { nombre: "Estudiante", precio: 29900, incluye: "Biblioteca completa de plantillas y guías" },
-  profesional: { nombre: "Profesional", precio: 49900, incluye: "Todo lo de Estudiante y modelos de contratos" },
+  profesional: { nombre: "Profesional", precio: 49900, incluye: "Todo lo de Estudiante, material exclusivo y talleres pregrabados" },
 };
 
 export const ORDEN = ["gratis", "estudiante", "profesional"];
