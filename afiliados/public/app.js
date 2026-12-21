@@ -146,7 +146,8 @@ function verVerificar() {
         usuario = await servicio.refrescar();
         if (usuario.verificado) await cargar(); else avisar("Todavía no aparece confirmado. Abre el enlace del correo.");
       }) }, "Ya lo confirmé"),
-      h("button", { onclick: (e) => hacer(e.target, async () => { await servicio.reenviarVerificacion(); avisar("Enlace enviado."); }) }, "Enviar de nuevo")))));
+      h("button", { onclick: (e) => hacer(e.target, async () => { await servicio.reenviarVerificacion(); avisar("Enlace enviado."); }) }, "Enviar de nuevo"),
+      h("button", { class: "texto", onclick: (e) => hacer(e.target, async () => { await servicio.salir(); verAcceso("crear"); }) }, "Me equivoqué de correo")))));
 }
 
 // ---------- zona del afiliado ----------
