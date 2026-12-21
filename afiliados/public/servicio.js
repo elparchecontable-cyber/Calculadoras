@@ -102,7 +102,7 @@ export const servicio = {
     }
     await updateDoc(ref, { listo: true });
   },
-  cambiarPlanes: (id, planes) => updateDoc(doc(db, "materiales", id), { planes }),
+  cambiarMaterial: (id, cambios) => updateDoc(doc(db, "materiales", id), cambios),
   async materialesAdmin() {
     const r = await getDocs(collection(db, "materiales"));
     return r.docs.map((d) => ({ ...d.data(), id: d.id }));

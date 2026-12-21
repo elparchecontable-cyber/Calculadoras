@@ -62,7 +62,7 @@ const servicio = (() => {
     async publicar({ titulo, descripcion, categoria, planes, archivo, url }) {
       material.push({ id: "m" + ++n, titulo, descripcion, categoria, planes, listo: true, tipo: url ? "enlace" : "archivo", archivo: archivo?.name, tamano: archivo?.size });
     },
-    async cambiarPlanes(id, planes) { material.find((x) => x.id === id).planes = planes; },
+    async cambiarMaterial(id, cambios) { Object.assign(material.find((x) => x.id === id), cambios); },
     async materialesAdmin() { return copia(material); },
     async borrarMaterial(id) { material = material.filter((x) => x.id !== id); },
   };

@@ -294,9 +294,9 @@ async function verPublicar() {
         campo("O un enlace, por ejemplo la grabación de un taller", "url", { type: "url", required: false, pattern: "https://.*", placeholder: "https://" }),
         h("div", { class: "dos" },
           campo("Título (vacío: usa el nombre del archivo)", "titulo", { required: false, maxlength: "120" }),
-          h("label", {}, "Categoría", h("select", { id: "categoria", name: "categoria" }, CATEGORIAS.map((c) => h("option", {}, c))))),
+          h("label", {}, "Categoría", h("select", { id: "categoria", name: "categoria", required: true }, h("option", { value: "" }, "Elige una"), CATEGORIAS.map((c) => h("option", {}, c))))),
         campo("Descripción corta", "descripcion", { required: false, maxlength: "200" }),
-        h("fieldset", {}, h("legend", {}, "¿Qué planes lo pueden abrir?"), h("div", { class: "fila" }, casillasPlan(["estudiante", "profesional"], "planes"))),
+        h("fieldset", {}, h("legend", {}, "¿Qué planes lo pueden abrir?"), h("div", { class: "fila" }, casillasPlan([], "planes"))),
         h("button", { type: "submit", class: "principal" }, "Publicar"))),
     h("section", { class: "banda" }, h("h2", {}, "Material publicado"),
       materiales.length ? porCategoria(materiales, filaPublicada) : h("p", { class: "suave" }, "Aún no has publicado nada.")));
@@ -326,14 +326,22 @@ async function publicar(d, form) {
 }
 
 function filaPublicada(m) {
+  const categoria = h("select", {
+    "aria-label": `Categoría de ${m.titulo}`,
+    onchange: (e) => hacer(e.target, async () => {
+      await servicio.cambiarMaterial(m.id, { categoria: e.target.value });
+      await verPublicar();
+      avisar("Cambio guardado.");
+    }, (t) => { e.target.value = m.categoria; avisar(t); }),
+  }, CATEGORIAS.map((c) => h("option", { selected: c === m.categoria }, c)));
   const fila = h("li", { class: "persona" },
     h("div", {}, h("h3", {}, m.titulo), h("p", {}, m.tipo === "enlace" ? "Enlace" : `${m.archivo}, ${peso(m.tamano)}`),
       !m.listo && h("span", { class: "etiqueta alerta" }, "Quedó incompleto: bórralo y súbelo de nuevo")),
-    h("div", { class: "fila" }, casillasPlan(m.planes, "p-" + m.id, async (e) => {
+    h("div", { class: "fila" }, categoria, casillasPlan(m.planes, "p-" + m.id, async (e) => {
       const planes = [...fila.querySelectorAll("input:checked")].map((c) => c.value);
       if (!planes.length) { e.target.checked = true; return avisar("Debe quedar al menos un plan."); }
       const antes = !e.target.checked;
-      await hacer(e.target, async () => { await servicio.cambiarPlanes(m.id, planes); avisar("Cambio guardado."); },
+      await hacer(e.target, async () => { await servicio.cambiarMaterial(m.id, { planes }); avisar("Cambio guardado."); },
         (t) => { e.target.checked = antes; avisar(t); });
     }),
       h("button", { class: "texto peligro", onclick: (e) => {
