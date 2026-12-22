@@ -222,7 +222,8 @@ function pago(plan) {
 // ---------- administración: afiliados ----------
 async function verAfiliados() {
   marcar("afiliados");
-  const todos = await servicio.afiliados();
+  // La cuenta de la administradora no es un afiliado: no se lista ni se cuenta.
+  const todos = (await servicio.afiliados()).filter((a) => a.uid !== usuario.uid);
   const pronto = new Date(Date.now() + 7 * 864e5);
   const filtros = {
     todos: ["Todos", () => true],
