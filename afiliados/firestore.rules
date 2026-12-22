@@ -59,6 +59,14 @@ service cloud.firestore {
         && datosPropiosValidos(request.resource.data);
     }
 
+    // Cantidad de afiliados que pagan, para mostrarla en la página pública. Solo lleva el número.
+    match /publico/contador {
+      allow get: if true;
+      allow create, update: if esAdmin()
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n is int && request.resource.data.n >= 0;
+    }
+
     match /materiales/{id} {
       // El título y la descripción los ve cualquier cuenta. El contenido, no.
       allow read: if conSesion() && resource.data.listo == true;

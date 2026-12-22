@@ -59,6 +59,7 @@ const servicio = (() => {
     async abrir() { throw new Error("Es una demostración. En la versión real aquí se descarga el archivo."); },
     async afiliados() { return copia(gente.filter((g) => g.uid !== "admin")); },
     async guardarAfiliado(uid, cambios) { Object.assign(gente.find((g) => g.uid === uid), cambios); },
+    async publicarContador() {},
     async publicar({ titulo, descripcion, categoria, planes, archivo, url }) {
       material.push({ id: "m" + ++n, titulo, descripcion, categoria, planes, listo: true, tipo: url ? "enlace" : "archivo", archivo: archivo?.name, tamano: archivo?.size });
     },

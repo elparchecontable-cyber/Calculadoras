@@ -41,3 +41,7 @@ No se publica en GitHub Pages porque sus condiciones no permiten negocios en lí
 
 - `cd pruebas && npm install && npm test` comprueba los permisos en un simulador local (requiere Java 25).
 - `node demo/armar.mjs demo.html` genera la demostración con datos inventados.
+
+## Contador público de afiliados
+`publico/contador` guarda solo un número: los afiliados activos con un plan pago vigente. El panel lo recalcula cada vez que se abre "Afiliados" o se activa, quita o suspende un plan. Cuando un plan vence, el número baja la próxima vez que se abra el panel, porque el plan gratis de Firebase no permite tareas automáticas.
+`canva/contador.html` es el código que lo muestra en la página de Canva.

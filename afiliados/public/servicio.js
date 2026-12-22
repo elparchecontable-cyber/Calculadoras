@@ -83,6 +83,7 @@ export const servicio = {
     updateDoc(doc(db, "afiliados", uid), {
       ...cambios, ...("vence" in cambios && { vence: cambios.vence && Timestamp.fromDate(cambios.vence) }),
     }),
+  publicarContador: (n) => setDoc(doc(db, "publico", "contador"), { n }),
   async publicar({ titulo, descripcion, categoria, planes, archivo, url }, avance = () => {}) {
     const ref = doc(collection(db, "materiales"));
     const base = { titulo, descripcion, categoria, planes, creado: serverTimestamp() };

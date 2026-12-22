@@ -98,6 +98,15 @@ test("un afiliado no ve los datos de otros ni toca el material", async () => {
   await assertFails(updateDoc(doc(db, "materiales", "nomina"), { planes: ["gratis"] }));
   await assertFails(setDoc(doc(db, "materiales", "nomina", "partes", "1"), { n: 1 }));
 });
+test("el contador público lo lee cualquiera, pero solo lo cambia la administradora y solo con un número", async () => {
+  const contador = (db) => doc(db, "publico", "contador");
+  const visitante = entorno.unauthenticatedContext().firestore();
+  await assertSucceeds(setDoc(contador(como("jefa")), { n: 12 }));
+  await assertSucceeds(getDoc(contador(visitante)));
+  for (const db of [visitante, como("profesional")]) await assertFails(setDoc(contador(db), { n: 999 }));
+  for (const malo of [{ n: 1, nombre: "Ana" }, { n: -1 }, { n: "12" }]) await assertFails(setDoc(contador(como("jefa")), malo));
+  await assertFails(getDocs(collection(visitante, "publico")));
+});
 test("la administradora gestiona afiliados y material", async () => {
   const db = como("jefa");
   await assertSucceeds(getDocs(collection(db, "afiliados")));

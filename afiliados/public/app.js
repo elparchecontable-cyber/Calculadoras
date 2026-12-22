@@ -241,6 +241,9 @@ async function verAfiliados() {
   }
   pintar();
   const cuenta = (p) => todos.filter((a) => a.activo && vigente(a) === p).length;
+  // Todo cambio de plan vuelve a abrir esta vista, así que el número público se actualiza aquí.
+  servicio.publicarContador(cuenta("estudiante") + cuenta("profesional"))
+    .catch((e) => { console.error(e); avisar("No se pudo actualizar el contador público de afiliados."); });
   const cifra = (n, t) => h("div", {}, h("b", {}, String(n)), t);
   mostrar(h("section", { class: "banda" }, h("h1", {}, "Afiliados"),
     h("div", { class: "cifras" }, cifra(todos.filter(pendiente).length, "por activar o renovar"), ORDEN.map((p) => cifra(cuenta(p), `en plan ${PLANES[p].nombre}`))),
