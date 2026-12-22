@@ -170,7 +170,7 @@ async function verMaterial() {
         h("div", {}, h("strong", {}, afiliado.nombre), `Plan ${PLANES[plan].nombre}`,
           plan !== "gratis" && h("div", {}, `Hasta el ${fecha(afiliado.vence)}`)))),
     vencido && h("section", { class: "banda mensaje" }, h("h2", {}, `Tu plan ${PLANES[afiliado.plan].nombre} venció el ${fecha(afiliado.vence)}`),
-      h("p", {}, "Renueva para volver a abrir tu material."), pago(afiliado.plan)),
+      h("p", {}, "Renueva para volver a abrir tu material."), pago(afiliado.plan, true)),
     !vencido && pendiente(afiliado) && h("section", { class: "banda mensaje" },
       h("h2", {}, `Activa tu plan ${PLANES[afiliado.interes].nombre}`), pago(afiliado.interes)),
     h("section", { class: "banda" }, h("h2", {}, "Biblioteca"),
@@ -211,11 +211,13 @@ function mostrarEnlace(m, url) {
   clearTimeout(reloj);
 }
 
-function pago(plan) {
-  const { nombre, precio } = PLANES[plan];
-  const texto = encodeURIComponent(`Hola, soy ${afiliado.nombre} (${afiliado.correo}). Envío el comprobante del plan ${nombre}.`);
+// El soporte (carné o certificado) se pide al activar el plan, no en cada renovación, y llega por WhatsApp.
+function pago(plan, renueva = false) {
+  const { nombre, precio, soporte } = PLANES[plan];
+  const adjunto = !renueva && soporte ? ` y ${soporte}` : "";
+  const texto = encodeURIComponent(`Hola, soy ${afiliado.nombre} (${afiliado.correo}). Envío el comprobante del plan ${nombre}${adjunto.replace(" tu ", " mi ")}.`);
   return h("div", { class: "pila" },
-    h("p", {}, `Paga ${pesos(precio)} por Nequi${CONFIG.nequi ? ` al ${CONFIG.nequi}` : ""} y envíanos el comprobante. Activamos tu acceso cuando confirmemos el pago.`),
+    h("p", {}, `Paga ${pesos(precio)} por Nequi${CONFIG.nequi ? ` al ${CONFIG.nequi}` : ""} y envíanos por WhatsApp el comprobante${adjunto}. Activamos tu acceso cuando confirmemos ${adjunto ? "los dos" : "el pago"}.`),
     CONFIG.whatsapp && h("a", { class: "boton principal", href: `https://wa.me/${CONFIG.whatsapp}?text=${texto}`, target: "_blank", rel: "noopener" }, "Enviar comprobante por WhatsApp"));
 }
 
