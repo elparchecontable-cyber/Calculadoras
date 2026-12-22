@@ -110,7 +110,7 @@ function verAcceso(modo = "entrar") {
 }
 const autorizacion = () => h("label", { class: "casilla" },
   h("input", { type: "checkbox", id: "autoriza", required: true }),
-  h("span", {}, "Autorizo a El Parche Contable a usar mis datos para administrar mi cuenta y mi membresía. ",
+  h("span", {}, "Autorizo a El Parche Contable a tratar mis datos personales para gestionar mi cuenta y mi membresía, y a transmitirlos a sus encargados, incluido Google (Firebase), con servidores en Estados Unidos. Puedo conocer, corregir o borrar mis datos y retirar esta autorización cuando quiera. ",
     CONFIG.politicaDatos && h("a", { href: CONFIG.politicaDatos, target: "_blank", rel: "noopener" }, "Ver política de datos")));
 
 async function crearCuenta(d) {
