@@ -5,6 +5,8 @@ main{flex:1}
 header,footer,.banda{padding-inline:max(5vw,16px)}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:12px;border-bottom:1px solid var(--linea)}
 footer{padding-block:22px;font-size:14px;color:var(--gris);border-top:1px solid var(--linea)}
+footer .fila{margin-top:6px;column-gap:22px;max-width:none}
+footer .fila a{color:var(--verde);padding-block:8px}
 .marca{display:flex;align-items:center;gap:12px;color:var(--azul);text-decoration:none;line-height:1.15;font-size:17px}
 nav{display:flex;flex-wrap:wrap;gap:4px}
 h1,h2,h3{color:var(--azul);margin:0;text-wrap:balance}
