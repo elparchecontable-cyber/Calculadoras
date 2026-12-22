@@ -4,7 +4,7 @@ const PARAM = {
   2027: { smmlv: 1927746, aux: 294254, uvt: 55673, provisional: true,
           fuente: "SMMLV y auxilio: acuerdo de concertación del 15-dic-2026, pendiente de decreto. UVT: proyecto de resolución DIAN del 25-nov-2026." },
 };
-const ACTUALIZADO = "17 de diciembre de 2026";
+const ACTUALIZADO = "22 de diciembre de 2026";
 
 const pesos = (n) => "$ " + Math.round(n).toLocaleString("es-CO");
 const ceilTo = (x, m) => Math.ceil(Math.round(x / m * 1e6) / 1e6) * m;
