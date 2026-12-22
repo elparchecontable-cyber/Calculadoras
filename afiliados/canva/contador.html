@@ -1,0 +1,14 @@
+<!-- Contador para la página de Canva. Lee solo la cantidad de afiliados que pagan.
+     Mientras no llegue a MINIMO, o si no hay conexión, queda el texto de invitación. -->
+<p id="contador-afiliados">Sé de los primeros en unirte al parche</p>
+<script>
+(async () => {
+  const MINIMO = 50;
+  try {
+    const r = await fetch("https://firestore.googleapis.com/v1/projects/afiliados-parche-contable/databases/(default)/documents/publico/contador");
+    if (!r.ok) return;
+    const n = Number((await r.json()).fields.n.integerValue);
+    if (n >= MINIMO) document.getElementById("contador-afiliados").textContent = `Ya somos ${n.toLocaleString("es-CO")} afiliados en el parche`;
+  } catch (e) { console.error(e); }
+})();
+</script>
