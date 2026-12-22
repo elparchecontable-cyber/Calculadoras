@@ -74,6 +74,14 @@ export const servicio = {
     return { archivo };
   },
 
+  // Datos que la política de tratamiento muestra a cualquier visitante
+  async responsable() {
+    const r = await getDoc(doc(db, "publico", "responsable"));
+    if (!r.exists()) throw new Error("Faltan los datos de la responsable.");
+    return r.data();
+  },
+  guardarResponsable: (datos) => setDoc(doc(db, "publico", "responsable"), datos),
+
   // Panel de administración
   async afiliados() {
     const r = await getDocs(collection(db, "afiliados"));

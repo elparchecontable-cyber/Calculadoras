@@ -2,7 +2,7 @@
 export const CONFIG = {
   nequi: "301 339 2970", // número para pagar
   whatsapp: "573013392970", // número para recibir comprobantes, solo dígitos con indicativo
-  politicaDatos: "", // enlace a la política de datos publicada
+  politicaDatos: "privacidad.html", // enlace a la política de datos publicada
   sitio: "https://elparchecontable.com",
 };
 

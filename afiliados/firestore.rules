@@ -67,6 +67,12 @@ service cloud.firestore {
         && request.resource.data.n is int && request.resource.data.n >= 0;
     }
 
+    // Datos de contacto que la ley exige mostrar en la política de datos.
+    match /publico/responsable {
+      allow get: if true;
+      allow create, update: if esAdmin();
+    }
+
     match /materiales/{id} {
       // El título y la descripción los ve cualquier cuenta. El contenido, no.
       allow read: if conSesion() && resource.data.listo == true;

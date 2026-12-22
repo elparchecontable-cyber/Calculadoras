@@ -45,3 +45,6 @@ No se publica en GitHub Pages porque sus condiciones no permiten negocios en lí
 ## Contador público de afiliados
 `publico/contador` guarda solo un número: los afiliados activos con un plan pago vigente. El panel lo recalcula cada vez que se abre "Afiliados" o se activa, quita o suspende un plan. Cuando un plan vence, el número baja la próxima vez que se abra el panel, porque el plan gratis de Firebase no permite tareas automáticas.
 `canva/contador.html` es el código que lo muestra en la página de Canva.
+
+## Política de datos
+`public/privacidad.html` sale de `legal/El_Parche_Contable_Politica_Datos_Personales.docx`, versión 1.2, en los archivos del proyecto. Los datos de la responsable (nombre, domicilio, direccion, correo, telefono, vigencia) se guardan en `publico/responsable`, no en este repositorio.

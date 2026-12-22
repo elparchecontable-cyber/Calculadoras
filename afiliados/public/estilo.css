@@ -77,3 +77,11 @@ legend{font-weight:700;color:var(--azul);font-size:15px;padding:0 0 6px}
 #aviso:empty{display:none}
 @media(max-width:600px){.credencial{justify-self:start}.persona>.fila{justify-content:flex-start}}
 #aviso a{color:#fff;font-weight:700}
+
+.politica{display:grid;gap:14px}
+.politica h2{margin-top:18px}
+.politica ul,.politica ol{margin:0;padding-left:24px;display:grid;gap:8px;max-width:65ch}
+.politica dl{margin:0;border-top:2px solid var(--azul);max-width:720px}
+.politica dl div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px 20px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.politica dt{font-weight:700;color:var(--azul)}
+.politica dd{margin:0;overflow-wrap:anywhere}

@@ -107,6 +107,13 @@ test("el contador público lo lee cualquiera, pero solo lo cambia la administrad
   for (const malo of [{ n: 1, nombre: "Ana" }, { n: -1 }, { n: "12" }]) await assertFails(setDoc(contador(como("jefa")), malo));
   await assertFails(getDocs(collection(visitante, "publico")));
 });
+test("los datos de la responsable los lee cualquiera y solo los cambia la administradora", async () => {
+  const datos = (db) => doc(db, "publico", "responsable");
+  const visitante = entorno.unauthenticatedContext().firestore();
+  await assertSucceeds(setDoc(datos(como("jefa")), { nombre: "Prueba" }));
+  await assertSucceeds(getDoc(datos(visitante)));
+  for (const db of [visitante, como("profesional")]) await assertFails(setDoc(datos(db), { nombre: "Otra" }));
+});
 test("la administradora gestiona afiliados y material", async () => {
   const db = como("jefa");
   await assertSucceeds(getDocs(collection(db, "afiliados")));
