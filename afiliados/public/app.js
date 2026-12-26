@@ -350,14 +350,14 @@ function seccionPaquete(materiales) {
   } });
   return h("section", { class: "banda" }, h("h2", {}, "Subir un paquete preparado"),
     h("p", { class: "suave" }, "Elige el .zip sin descomprimirlo. Verás la lista antes de publicar."),
-    h("label", {}, "Paquete .zip", elegir), revision);
+    h("div", { class: "pila" }, h("label", {}, "Paquete .zip", elegir), revision));
 }
 
 function revisionPaquete(plan) {
   const estado = ({ previos, igual }) => (igual ? "Ya está publicado" : previos.length ? "Reemplaza la versión anterior" : "Nuevo");
   const boton = h("button", { class: "principal", onclick: () => hacer(boton, () => publicarPaquete(plan, boton)) },
     `Publicar ${plan.length} ${plan.length === 1 ? "archivo" : "archivos"}`);
-  return h("div", {},
+  return h("div", { class: "pila" },
     h("ul", { class: "lista" }, plan.map((x) => h("li", {},
       h("div", {}, h("h3", {}, x.nuevo.titulo), h("p", {}, `${x.nuevo.categoria}. ${x.nuevo.planes.map((p) => PLANES[p].nombre).join(", ")}`)),
       h("span", { class: x.previos.length && !x.igual ? "etiqueta alerta" : "etiqueta" }, estado(x))))),
