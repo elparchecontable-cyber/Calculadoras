@@ -17,5 +17,5 @@ export const ORDEN = ["gratis", "estudiante", "profesional"];
 
 export const CATEGORIAS = [
   "Plantillas de muestra", "Nómina y laboral", "Impuestos nacionales", "ICA municipal",
-  "Contabilidad y finanzas", "Guías", "Modelos de contratos", "Actualidad tributaria", "Talleres y grabaciones",
+  "Contabilidad y finanzas", "Desarrollo profesional", "Guías", "Modelos de contratos", "Actualidad tributaria", "Talleres y grabaciones",
 ];

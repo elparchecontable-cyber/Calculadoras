@@ -35,6 +35,7 @@ No se publica en GitHub Pages porque sus condiciones no permiten negocios en lí
 - **Activar a alguien:** cuando confirmes el pago por Nequi, entra a «Afiliados», elige el plan y pulsa «Activar 1 mes» o «1 año».
 - **Quitar acceso:** «Quitar plan» lo devuelve a Gratis y «Suspender» cierra todo el material.
 - **Subir material:** en «Publicar», elige los archivos, la categoría y los planes. Máximo 20 MB por archivo; los videos van como enlace.
+- **Subir muchos archivos a la vez:** en «Subir un paquete preparado», elige un .zip con los archivos y un `indice.json`: `[{"archivo", "titulo", "descripcion", "categoria", "planes"}]`. Reemplaza los que tengan el mismo nombre de archivo.
 - **Nequi, WhatsApp, precios y política de datos:** se cambian en `public/configuracion.js`.
 
 ## Pruebas y demostración

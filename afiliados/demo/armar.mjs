@@ -9,7 +9,7 @@ ${[["", "Visitante"], ["ana", "Ana, Gratis"], ["luis", "Luis, Estudiante"], ["ma
 const css = leer("../public/estilo.css") + `
 .demo{background:var(--crema);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
 .demo button{min-height:44px;padding:6px 14px}`;
-const guion = [leer("servicio-demo.js"), leer("../public/configuracion.js"), leer("../public/app.js")].map(sinModulos).join("\n") + `
+const guion = [leer("servicio-demo.js"), leer("../public/configuracion.js"), leer("../public/paquete.js"), leer("../public/app.js")].map(sinModulos).join("\n") + `
 document.querySelectorAll("[data-persona]").forEach((b) => b.addEventListener("click", () => servicio.cambiar(b.dataset.persona || null)));`;
 const html = leer("../public/index.html")
   .replace("<title>Afiliados El Parche Contable</title>", () => `<title>Demostración zona de afiliados</title>

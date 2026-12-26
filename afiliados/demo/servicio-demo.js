@@ -60,8 +60,8 @@ const servicio = (() => {
     async afiliados() { return copia(gente.filter((g) => g.uid !== "admin")); },
     async guardarAfiliado(uid, cambios) { Object.assign(gente.find((g) => g.uid === uid), cambios); },
     async publicarContador() {},
-    async publicar({ titulo, descripcion, categoria, planes, archivo, url }) {
-      material.push({ id: "m" + ++n, titulo, descripcion, categoria, planes, listo: true, tipo: url ? "enlace" : "archivo", archivo: archivo?.name, tamano: archivo?.size });
+    async publicar({ titulo, descripcion, categoria, planes, archivo, url, huella }) {
+      material.push({ id: "m" + ++n, titulo, descripcion, categoria, planes, listo: true, tipo: url ? "enlace" : "archivo", archivo: archivo?.name, tamano: archivo?.size, huella });
     },
     async cambiarMaterial(id, cambios) { Object.assign(material.find((x) => x.id === id), cambios); },
     async materialesAdmin() { return copia(material); },

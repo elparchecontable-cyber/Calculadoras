@@ -92,7 +92,7 @@ export const servicio = {
       ...cambios, ...("vence" in cambios && { vence: cambios.vence && Timestamp.fromDate(cambios.vence) }),
     }),
   publicarContador: (n) => setDoc(doc(db, "publico", "contador"), { n }),
-  async publicar({ titulo, descripcion, categoria, planes, archivo, url }, avance = () => {}) {
+  async publicar({ titulo, descripcion, categoria, planes, archivo, url, huella = null }, avance = () => {}) {
     const ref = doc(collection(db, "materiales"));
     const base = { titulo, descripcion, categoria, planes, creado: serverTimestamp() };
     // Queda oculto (listo: false) hasta que se guardan todas sus partes.
@@ -100,7 +100,7 @@ export const servicio = {
       await setDoc(ref, { ...base, tipo: "enlace", listo: false });
       await setDoc(doc(ref, "partes", "0"), { n: 0, url });
     } else {
-      await setDoc(ref, { ...base, tipo: "archivo", archivo: archivo.name, tamano: archivo.size, listo: false });
+      await setDoc(ref, { ...base, tipo: "archivo", archivo: archivo.name, tamano: archivo.size, huella, listo: false });
       const datos = new Uint8Array(await archivo.arrayBuffer());
       const total = Math.ceil(datos.length / TAMANO_PARTE);
       for (let n = 0; n < total; n++) {

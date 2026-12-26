@@ -1,4 +1,5 @@
 import { servicio, MAXIMO_ARCHIVO } from "./servicio.js";
+import { leerPaquete } from "./paquete.js";
 import { CONFIG, PLANES, ORDEN, CATEGORIAS } from "./configuracion.js";
 
 const vista = document.getElementById("vista");
@@ -304,6 +305,7 @@ async function verPublicar() {
         campo("Descripción corta", "descripcion", { required: false, maxlength: "200" }),
         h("fieldset", {}, h("legend", {}, "¿Qué planes lo pueden abrir?"), h("div", { class: "fila" }, casillasPlan([], "planes"))),
         h("button", { type: "submit", class: "principal" }, "Publicar"))),
+    seccionPaquete(materiales),
     h("section", { class: "banda" }, h("h2", {}, "Material publicado"),
       materiales.length ? porCategoria(materiales, filaPublicada) : h("p", { class: "suave" }, "Aún no has publicado nada.")));
 }
@@ -329,6 +331,55 @@ async function publicar(d, form) {
   } finally { boton.textContent = "Publicar"; }
   await verPublicar();
   avisar("Material publicado.");
+}
+
+// Un paquete trae muchos archivos con su categoría y sus planes ya definidos en indice.json.
+function seccionPaquete(materiales) {
+  const revision = h("div", { "aria-live": "polite" });
+  const elegir = h("input", { type: "file", id: "paquete", accept: ".zip", onchange: (e) => {
+    revision.replaceChildren();
+    const [zip] = e.target.files;
+    if (!zip) return;
+    hacer(e.target, async () => {
+      const plan = (await leerPaquete(zip, ORDEN, CATEGORIAS)).map((nuevo) => {
+        const previos = materiales.filter((m) => m.archivo === nuevo.archivo.name);
+        return { nuevo, previos, igual: previos.find((m) => m.listo && m.huella === nuevo.huella) };
+      });
+      revision.replaceChildren(revisionPaquete(plan));
+    }, (t) => revision.replaceChildren(h("p", { class: "error", role: "alert" }, t)));
+  } });
+  return h("section", { class: "banda" }, h("h2", {}, "Subir un paquete preparado"),
+    h("p", { class: "suave" }, "Elige el .zip sin descomprimirlo. Verás la lista antes de publicar."),
+    h("label", {}, "Paquete .zip", elegir), revision);
+}
+
+function revisionPaquete(plan) {
+  const estado = ({ previos, igual }) => (igual ? "Ya está publicado" : previos.length ? "Reemplaza la versión anterior" : "Nuevo");
+  const boton = h("button", { class: "principal", onclick: () => hacer(boton, () => publicarPaquete(plan, boton)) },
+    `Publicar ${plan.length} ${plan.length === 1 ? "archivo" : "archivos"}`);
+  return h("div", {},
+    h("ul", { class: "lista" }, plan.map((x) => h("li", {},
+      h("div", {}, h("h3", {}, x.nuevo.titulo), h("p", {}, `${x.nuevo.categoria}. ${x.nuevo.planes.map((p) => PLANES[p].nombre).join(", ")}`)),
+      h("span", { class: x.previos.length && !x.igual ? "etiqueta alerta" : "etiqueta" }, estado(x))))),
+    h("p", { class: "suave" }, "No cierres esta página mientras sube. Las versiones anteriores se borran cuando la nueva ya quedó publicada."),
+    boton);
+}
+
+// Si se corta a la mitad, al elegir el paquete otra vez solo sube lo que falta.
+async function publicarPaquete(plan, boton) {
+  try {
+    for (const [i, { nuevo, previos, igual }] of plan.entries()) {
+      const { titulo, descripcion, categoria, planes } = nuevo;
+      if (igual) await servicio.cambiarMaterial(igual.id, { titulo, descripcion, categoria, planes });
+      else await servicio.publicar(nuevo, (x) => (boton.textContent = `Subiendo ${i + 1} de ${plan.length}: ${Math.round(x * 100)} %`));
+      for (const m of previos) if (m !== igual) await servicio.borrarMaterial(m.id);
+    }
+  } catch (e) {
+    boton.textContent = "Se detuvo. Elige el paquete otra vez para continuar";
+    throw e;
+  }
+  await verPublicar();
+  avisar("Paquete publicado.");
 }
 
 function filaPublicada(m) {
