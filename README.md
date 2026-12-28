@@ -14,3 +14,6 @@ Opcional: para usar `calculadoras.elparchecontable.com`, en Settings > Pages esc
 
 ## Actualizar valores legales
 Todos los valores por año (salario mínimo, auxilio de transporte, UVT) están en `parametros.js`. Cuando salga el decreto del salario mínimo de 2027 y la resolución de la UVT, cambia los números ahí, quita `provisional: true` y vuelve a subir ese archivo.
+
+## Noticias
+`noticias.html` muestra lo que haya en `noticias.json`. Solo se agregan noticias que Carolina haya aprobado. Cada una lleva `id` (sin espacios ni tildes, no se cambia después), `fecha` (AAAA-MM-DD), `tema` (Tributaria, Laboral, Contable, Tecnología o Análisis), `titulo`, `resumen`, `cambio`, `afecta`, `hacer`, `fuente` y `enlace` (https, de la entidad oficial). `destacada: true` pone una noticia de primera entre las de la misma fecha. Al publicar, cambia también `actualizado`.

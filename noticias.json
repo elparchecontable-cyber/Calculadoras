@@ -1,0 +1,90 @@
+{
+ "actualizado": "2026-12-28",
+ "noticias": [
+  {
+   "id": "ley-2646-rescate-economico-sancionada",
+   "fecha": "2026-12-24",
+   "tema": "Tributaria",
+   "destacada": true,
+   "titulo": "Ya es ley: el presidente sancionó la Ley de Rescate Económico",
+   "resumen": "La Ley 2646 de 2026 se firmó el 24 de diciembre. Cambia reglas de renta, IVA, retención en la fuente y aportes a seguridad social. Los cambios no empiezan todos el mismo día.",
+   "cambio": "Muchas medidas empiezan en enero de 2027, como el IVA del 19 % para compras del exterior de hasta 200 dólares. Otras llegan en mayo o en julio de 2027, y algunas en 2028 y 2029.",
+   "afecta": "A asalariados, independientes, empresas e inscritos en el Régimen Simple.",
+   "hacer": "No apliques todo de una vez. Revisa desde qué fecha rige cada cambio antes de tocar tu nómina, tus facturas o tus declaraciones.",
+   "fuente": "Presidencia, Ley 2646 de 2026",
+   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
+  },
+  {
+   "id": "declarar-renta-1040-uvt-ano-gravable-2027",
+   "fecha": "2026-12-24",
+   "tema": "Tributaria",
+   "titulo": "Más personas tendrán que declarar renta, pero desde 2028",
+   "resumen": "La Ley 2646 baja el tope de ingresos para no declarar de 1.400 a 1.040 UVT. Aplica a lo que ganes en 2027, que se declara en 2028.",
+   "cambio": "Para no declarar por el año 2027 también se exige que la renta líquida gravable no pase de 720 UVT. El tope de patrimonio sigue en 4.500 UVT.",
+   "afecta": "A personas naturales, sobre todo a quienes ganan entre 1.040 y 1.400 UVT al año.",
+   "hacer": "En la declaración que presentas en 2027, por el año 2026, usa todavía el tope de 1.400 UVT ($73.324.000). Desde enero guarda los soportes de tus ingresos y gastos.",
+   "fuente": "Presidencia, Ley 2646 de 2026",
+   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
+  },
+  {
+   "id": "alivio-sanciones-intereses-dian-junio-2027",
+   "fecha": "2026-12-24",
+   "tema": "Tributaria",
+   "titulo": "Deudas con la DIAN: sanciones al 5 % hasta el 30 de junio de 2027",
+   "resumen": "La Ley 2646 trae un alivio temporal para ponerse al día. Se paga todo el impuesto, pero la sanción baja al 5 % de su valor y los intereses se liquidan al 5 % anual.",
+   "cambio": "Cubre obligaciones vencidas e infracciones cometidas hasta el 30 de septiembre de 2026. La sanción reducida no puede quedar por debajo de 10 UVT.",
+   "afecta": "A quienes deben impuestos, no declararon o necesitan corregir una declaración.",
+   "hacer": "Haz la lista de tus obligaciones pendientes y calcula cuánto pagarías. No se puede sumar al alivio del Decreto 1419 de 2026 sobre la misma obligación.",
+   "fuente": "Presidencia, Ley 2646 de 2026",
+   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
+  },
+  {
+   "id": "aportes-salud-trabajadores-enero-2027",
+   "fecha": "2026-12-24",
+   "tema": "Laboral",
+   "titulo": "Quien gana más de 3 salarios mínimos aportará más a salud",
+   "resumen": "Desde enero de 2027, el aporte a salud del trabajador deja de ser 4 % para todos. Quien gana hasta 3 salarios mínimos sigue igual.",
+   "cambio": "El trabajador aporta 4,5 % si gana más de 3 y hasta 4 salarios mínimos; 5,5 % hasta 10; 6 % hasta 20, y 6,5 % hasta 25.",
+   "afecta": "A empleados con ingresos de más de 3 salarios mínimos y a quienes liquidan nómina. Los independientes también tienen tarifas nuevas.",
+   "hacer": "Actualiza el descuento de salud en la nómina de enero y pregunta a tu operador de planilla cuándo tendrá listas las nuevas tarifas. La resolución de la planilla estaba en proyecto.",
+   "fuente": "Ministerio de Salud, proyecto de resolución de la planilla PILA",
+   "enlace": "https://www.minsalud.gov.co/Normativa/proyactadm/Proyecto%20Resolucion%20PILA%20Ley%20de%20Rescate%20Ajustada.pdf"
+  },
+  {
+   "id": "salario-minimo-auxilio-transporte-2027",
+   "fecha": "2026-12-23",
+   "tema": "Laboral",
+   "titulo": "Salario mínimo de 2027: $1.927.746, más $294.254 de auxilio de transporte",
+   "resumen": "El Gobierno firmó los decretos 1985 y 1986 del 23 de diciembre. Quien gana el mínimo recibirá $2.222.000 al mes entre salario y auxilio, desde el 1 de enero.",
+   "cambio": "El salario mínimo sube 10,1 % (antes $1.750.905) y el auxilio de transporte sube 18,13 % (antes $249.095).",
+   "afecta": "A quienes ganan el mínimo y a sus empleadores. El auxilio es para quienes ganan hasta dos salarios mínimos.",
+   "hacer": "Actualiza los dos valores en la nómina de enero y revisa lo que se calcula con el salario mínimo, como los aportes de independientes.",
+   "fuente": "Presidencia, Decreto 1985 de 2026",
+   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20No.%201985%20DEL%2023%20DE%20DICIEMBRE%20DE%202026.pdf"
+  },
+  {
+   "id": "vencimientos-dian-enero-2027",
+   "fecha": "2026-12-28",
+   "tema": "Tributaria",
+   "titulo": "Vencimientos de enero: IVA, retención y Régimen Simple, del 13 al 26",
+   "resumen": "La DIAN publicó los plazos de enero de 2027. El día exacto depende del último dígito del NIT, sin contar el dígito de verificación.",
+   "cambio": "Se declara el IVA del último bimestre o cuatrimestre de 2026, la retención de diciembre, el impuesto al consumo y el anticipo del Régimen Simple.",
+   "afecta": "A responsables de IVA y de consumo, agentes de retención e inscritos en el Régimen Simple.",
+   "hacer": "Busca tu fecha en la página de la DIAN y deja lista la información antes del 13 de enero. Gasolina, carbono, bebidas azucaradas y ultraprocesados vencen para todos el 18.",
+   "fuente": "DIAN, vencimientos de enero de 2027",
+   "enlace": "https://www.dian.gov.co/Paginas/Vencimientos-tributarios-enero-2027.aspx"
+  },
+  {
+   "id": "uvt-2027-proyecto",
+   "fecha": "2026-11-25",
+   "tema": "Tributaria",
+   "titulo": "UVT de 2027: la DIAN propone $55.673, pero aún no es definitiva",
+   "resumen": "La DIAN publicó el proyecto que sube la UVT de $52.374 a $55.673. Al 27 de diciembre no encontramos la resolución firmada.",
+   "cambio": "Por ahora, nada. Con la firma subirían en pesos las bases de retención, los topes y la sanción mínima de 2027.",
+   "afecta": "A contribuyentes, agentes de retención y responsables de IVA.",
+   "hacer": "Úsala solo para presupuestar. Espera la resolución definitiva antes de liquidar impuestos o retenciones de 2027.",
+   "fuente": "DIAN, proyecto de resolución del 25 de noviembre de 2026",
+   "enlace": "https://www.dian.gov.co/normatividad/Proyectosnormas/Proyecto-Resolucion-000000-de-25-11-2026.pdf"
+  }
+ ]
+}
