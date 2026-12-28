@@ -2,6 +2,31 @@
  "actualizado": "2026-12-28",
  "noticias": [
   {
+   "id": "retencion-salarios-65-uvt-ley-2646",
+   "fecha": "2026-12-28",
+   "tema": "Tributaria",
+   "destacada": true,
+   "titulo": "Retención de salarios: empezará desde 65 UVT y no desde 95",
+   "resumen": "La Ley 2646 crea un tramo nuevo en la tabla de retención en la fuente. A más trabajadores les descontarán retención cada mes.",
+   "cambio": "La base mensual que pase de 65 y hasta 95 UVT tendrá una tarifa del 9 % sobre lo que exceda de 65 UVT. En los tramos siguientes también sube el valor que se descuenta.",
+   "afecta": "A trabajadores cuya base de retención pasa de 65 UVT al mes y a quienes liquidan nómina. La base no es el salario completo: primero se restan aportes, deducciones y rentas exentas.",
+   "hacer": "Identifica a los trabajadores con base entre 65 y 95 UVT. Antes de cambiar la tabla en la nómina de enero, confirma que la ley ya esté publicada en el Diario Oficial y que la DIAN haya fijado la UVT de 2027.",
+   "fuente": "Presidencia, Ley 2646 de 2026, artículo 53",
+   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
+  },
+  {
+   "id": "contratistas-aportes-retenidos-abril-2027",
+   "fecha": "2026-12-28",
+   "tema": "Laboral",
+   "titulo": "Contratistas: desde abril, quien te contrata descontará tu seguridad social",
+   "resumen": "La Ley 2646 cambia la forma de pagar los aportes. El contratante los descontará de los honorarios y los pagará por la planilla PILA.",
+   "cambio": "Aplica a los pagos que se hagan desde el 1 de abril de 2027, aunque el contrato sea anterior. El costo sigue siendo del contratista.",
+   "afecta": "A contratistas y a las empresas, entidades y personas obligadas a llevar contabilidad que los contratan. Con los demás contratantes es opcional, si el contratista lo pide.",
+   "hacer": "Hasta marzo, sigue pagando tus aportes como hoy. Si contratas, prepara el proceso de pago: quien no haga el descuento responde por el aporte. El Gobierno debe reglamentar los detalles antes de abril.",
+   "fuente": "Presidencia, Ley 2646 de 2026, artículo 161",
+   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
+  },
+  {
    "id": "ley-2646-rescate-economico-sancionada",
    "fecha": "2026-12-24",
    "tema": "Tributaria",
