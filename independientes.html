@@ -49,7 +49,7 @@ function calc() {
   const tot = sal + pen + fsp + arl;
   const nombreMes = MESES[+val("mes")];
   const pago = MESES[(+val("mes") + 1) % 12] + " de " + (+val("mes") === 11 ? y + 1 : y);
-  document.getElementById("res").innerHTML = (oblig ? "" : `<div class="warn">Sus ingresos del mes son menores a 1 SMMLV (${pesos(sm)}): no está obligado a cotizar. Abajo verá la cotización voluntaria sobre 1 SMMLV.</div>`) + tabla([
+  document.getElementById("res").innerHTML = (y === 2027 && ibc > 3 * sm ? `<div class="warn">La Ley 2646 de 2026 sube el aporte a salud de quien cotiza sobre más de 3 SMMLV desde enero de 2027. Esta calculadora todavía usa el 12,5 %, así que su aporte real será mayor.</div>` : "") + (oblig ? "" : `<div class="warn">Sus ingresos del mes son menores a 1 SMMLV (${pesos(sm)}): no está obligado a cotizar. Abajo verá la cotización voluntaria sobre 1 SMMLV.</div>`) + tabla([
     fila("40 % del ingreso neto", pesos(ibc40), `(${pesos(v)}${c ? " − " + pesos(c) : ""}) × 40 %`),
     fila("IBC a cotizar", pesos(ibc), "Mínimo 1 SMMLV, máximo 25 SMMLV, al peso superior", "total"),
     fila("Salud (12,5 %)", pesos(sal), "Al múltiplo de $100 superior"),
@@ -64,6 +64,6 @@ document.querySelectorAll("input,select").forEach((e) => e.addEventListener("inp
 </script>
 <div class="cta"><p><b>¿Necesitas la versión completa en Excel?</b> Los miembros de El Parche Contable tienen las plantillas con explicación paso a paso, nómina, renta, IVA, retenciones y más.</p><a class="btn" href="https://elparchecontable.com">Ver membresías</a></div>
 </main>
-<footer>Herramienta de apoyo académico y profesional. Verifica la norma vigente antes de usar los resultados. Valores actualizados al <span id="act">22 de diciembre de 2026</span>.<br>© El Parche Contable · elparchecontable.com</footer>
+<footer>Herramienta de apoyo académico y profesional. Verifica la norma vigente antes de usar los resultados. Valores actualizados al <span id="act">29 de diciembre de 2026</span>.<br>© El Parche Contable · elparchecontable.com</footer>
 <script>document.getElementById("act").textContent = ACTUALIZADO;</script>
 </body></html>
