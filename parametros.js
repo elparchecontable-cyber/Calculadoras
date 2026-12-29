@@ -1,10 +1,10 @@
 // Valores legales por año. Actualice aquí cuando salgan los decretos y resoluciones.
 const PARAM = {
-  2026: { smmlv: 1750905, aux: 249095, uvt: 52374, fuente: "Decreto 0159 de 2026 y Res. DIAN 000238 de 2025" },
-  2027: { smmlv: 1927746, aux: 294254, uvt: 55673, provisional: true,
-          fuente: "SMMLV y auxilio: acuerdo de concertación del 15-dic-2026, pendiente de decreto. UVT: proyecto de resolución DIAN del 25-nov-2026." },
+  2026: { smmlv: 1750905, aux: 249095, uvt: 52374, fuente: "Decretos 1469 y 1470 de 2025 y Res. DIAN 000238 de 2025" },
+  2027: { smmlv: 1927746, aux: 294254, uvt: 55673,
+          fuente: "Decretos 1985 y 1986 de 2026 y Res. DIAN 000045 de 2026" },
 };
-const ACTUALIZADO = "22 de diciembre de 2026";
+const ACTUALIZADO = "29 de diciembre de 2026";
 
 const pesos = (n) => "$ " + Math.round(n).toLocaleString("es-CO");
 const ceilTo = (x, m) => Math.ceil(Math.round(x / m * 1e6) / 1e6) * m;
