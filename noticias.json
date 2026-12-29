@@ -1,17 +1,41 @@
 {
- "actualizado": "2026-12-28",
+ "actualizado": "2026-12-29",
  "noticias": [
+  {
+   "id": "uvt-2027-proyecto",
+   "fecha": "2026-12-29",
+   "tema": "Tributaria",
+   "destacada": true,
+   "titulo": "Ya es definitiva: la UVT de 2027 será de $55.673",
+   "resumen": "La DIAN fijó el valor con la Resolución 000045 del 23 de diciembre de 2026. Es el mismo que había propuesto en noviembre y rige desde el 1 de enero de 2027.",
+   "cambio": "La UVT sube 6,30 %, de $52.374 a $55.673. La sanción mínima de 10 UVT pasa a $557.000.",
+   "afecta": "A contribuyentes, agentes de retención, responsables de IVA y quienes liquidan nómina.",
+   "hacer": "Actualiza la UVT en tus plantillas y programas desde enero. Para la declaración de renta del año 2026, que se presenta en 2027, los topes se calculan con la UVT de 2026.",
+   "fuente": "DIAN, Resolución 000045 de 2026 (copia en Ámbito Jurídico)",
+   "enlace": "https://www.ambitojuridico.com/sites/default/files/2026-12/RES-0045-26.pdf"
+  },
   {
    "id": "retencion-salarios-65-uvt-ley-2646",
    "fecha": "2026-12-28",
    "tema": "Tributaria",
-   "destacada": true,
    "titulo": "Retención de salarios: empezará desde 65 UVT y no desde 95",
    "resumen": "La Ley 2646 crea un tramo nuevo en la tabla de retención en la fuente. A más trabajadores les descontarán retención cada mes.",
    "cambio": "La base mensual que pase de 65 y hasta 95 UVT tendrá una tarifa del 9 % sobre lo que exceda de 65 UVT. En los tramos siguientes también sube el valor que se descuenta.",
    "afecta": "A trabajadores cuya base de retención pasa de 65 UVT al mes y a quienes liquidan nómina. La base no es el salario completo: primero se restan aportes, deducciones y rentas exentas.",
-   "hacer": "Identifica a los trabajadores con base entre 65 y 95 UVT. Antes de cambiar la tabla en la nómina de enero, confirma que la ley ya esté publicada en el Diario Oficial y que la DIAN haya fijado la UVT de 2027.",
+   "hacer": "Identifica a los trabajadores con base entre 65 y 95 UVT, que en 2027 son $3.618.745 y $5.288.935. Antes de cambiar la tabla en la nómina de enero, confirma que la ley ya esté publicada en el Diario Oficial.",
    "fuente": "Presidencia, Ley 2646 de 2026, artículo 53",
+   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
+  },
+  {
+   "id": "regimen-simple-tope-130000-uvt-2027",
+   "fecha": "2026-12-29",
+   "tema": "Tributaria",
+   "titulo": "Régimen Simple 2027: caben más negocios, pero suben varias tarifas",
+   "resumen": "La Ley 2646 sube el tope de ingresos para estar en el Régimen Simple de 100.000 a 130.000 UVT al año. Los cambios rigen desde el 1 de enero de 2027.",
+   "cambio": "Suben la mayoría de las tarifas de comercio, industria, restaurantes y transporte. Los negocios con ingresos entre 100.000 y 130.000 UVT tendrán una tarifa propia.",
+   "afecta": "A quienes ya están en el Régimen Simple y a quienes piensan inscribirse.",
+   "hacer": "Compara cuánto pagarías en 2027 en el Simple y en el régimen ordinario antes de inscribirte o quedarte. Usa las tarifas de la ley nueva.",
+   "fuente": "Presidencia, Ley 2646 de 2026",
    "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
   },
   {
@@ -98,18 +122,6 @@
    "hacer": "Busca tu fecha en la página de la DIAN y deja lista la información antes del 13 de enero. Gasolina, carbono, bebidas azucaradas y ultraprocesados vencen para todos el 18.",
    "fuente": "DIAN, vencimientos de enero de 2027",
    "enlace": "https://www.dian.gov.co/Paginas/Vencimientos-tributarios-enero-2027.aspx"
-  },
-  {
-   "id": "uvt-2027-proyecto",
-   "fecha": "2026-11-25",
-   "tema": "Tributaria",
-   "titulo": "UVT de 2027: la DIAN propone $55.673, pero aún no es definitiva",
-   "resumen": "La DIAN publicó el proyecto que sube la UVT de $52.374 a $55.673. Al 27 de diciembre no encontramos la resolución firmada.",
-   "cambio": "Por ahora, nada. Con la firma subirían en pesos las bases de retención, los topes y la sanción mínima de 2027.",
-   "afecta": "A contribuyentes, agentes de retención y responsables de IVA.",
-   "hacer": "Úsala solo para presupuestar. Espera la resolución definitiva antes de liquidar impuestos o retenciones de 2027.",
-   "fuente": "DIAN, proyecto de resolución del 25 de noviembre de 2026",
-   "enlace": "https://www.dian.gov.co/normatividad/Proyectosnormas/Proyecto-Resolucion-000000-de-25-11-2026.pdf"
   }
  ]
 }
