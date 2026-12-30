@@ -1,6 +1,42 @@
 {
- "actualizado": "2026-12-29",
+ "actualizado": "2026-12-30",
  "noticias": [
+  {
+   "id": "retencion-salarios-65-uvt-ley-2646",
+   "fecha": "2026-12-30",
+   "tema": "Tributaria",
+   "titulo": "Retención de salarios: empezará desde 65 UVT y no desde 95",
+   "resumen": "La Ley 2646 crea un tramo nuevo en la tabla de retención en la fuente. A más trabajadores les descontarán retención cada mes.",
+   "cambio": "La base mensual que pase de 65 y hasta 95 UVT tendrá una tarifa del 9 % sobre lo que exceda de 65 UVT. En los tramos siguientes también sube el valor que se descuenta.",
+   "afecta": "A trabajadores cuya base de retención pasa de 65 UVT al mes y a quienes liquidan nómina. La base no es el salario completo: primero se restan aportes, deducciones y rentas exentas.",
+   "hacer": "Identifica a los trabajadores con base entre 65 y 95 UVT, que en 2027 son $3.618.745 y $5.288.935, y prepara la tabla nueva para los pagos de 2027. La ley ya está publicada en el Diario Oficial 53.733, del 24 de diciembre.",
+   "fuente": "Presidencia, Ley 2646 de 2026, artículo 53",
+   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
+  },
+  {
+   "id": "dian-citas-certificados-origen-suspendidos",
+   "fecha": "2026-12-28",
+   "tema": "Tributaria",
+   "titulo": "DIAN: siguen suspendidas las citas por internet y ahora los Certificados de Origen",
+   "resumen": "La DIAN sacó de servicio el portal de Certificados de Origen después de una alerta de seguridad. Desde el 21 de diciembre también están suspendidos el agendamiento de citas y el Normograma.",
+   "cambio": "Mientras tanto, te atienden sin cita en todos los puntos del país. La DIAN no ha dado fecha de regreso y dijo que no tiene pruebas concluyentes de que se haya extraído información.",
+   "afecta": "A importadores y exportadores, y a quienes necesitan una cita o consultan normas en el Normograma.",
+   "hacer": "Usa solo los canales oficiales y no entregues claves ni datos por enlaces o mensajes. Para devoluciones en Bogotá, Bucaramanga, Cali, Manizales y Medellín, pide turno al 601 552 5000, opción 9, de 8:00 a 10:00 a. m.",
+   "fuente": "DIAN, comunicado de prensa 155 de 2026",
+   "enlace": "https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-155-2026.aspx"
+  },
+  {
+   "id": "ica-bogota-tarifas-acuerdo-1084",
+   "fecha": "2026-12-30",
+   "tema": "Tributaria",
+   "titulo": "ICA en Bogotá: revisa tu tarifa antes de declarar noviembre y diciembre",
+   "resumen": "El Acuerdo 1084 de 2026 cambió las tarifas del ICA: pasan de 13 a 9. A unas actividades les baja y a otras les sube.",
+   "cambio": "Quien declara cada año usa las tarifas nuevas desde el 1 de enero de 2027. Quien declara cada dos meses las usa desde el bimestre siguiente a la aprobación, que según los expertos es noviembre y diciembre de 2026. Por ejemplo, restaurantes baja de 13,8 a 12 por mil.",
+   "afecta": "A empresas, comerciantes e independientes que pagan ICA en Bogotá.",
+   "hacer": "Busca la tarifa de tu código CIIU en el Acuerdo. Si declaras cada dos meses, confirma con la Secretaría de Hacienda qué tarifa usar en el último bimestre de 2026.",
+   "fuente": "Alcaldía de Bogotá, Acuerdo 1084 de 2026",
+   "enlace": "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?dt=S&i=194513"
+  },
   {
    "id": "uvt-2027-proyecto",
    "fecha": "2026-12-29",
@@ -13,18 +49,6 @@
    "hacer": "Actualiza la UVT en tus plantillas y programas desde enero. Para la declaración de renta del año 2026, que se presenta en 2027, los topes se calculan con la UVT de 2026.",
    "fuente": "DIAN, Resolución 000045 de 2026 (copia en Ámbito Jurídico)",
    "enlace": "https://www.ambitojuridico.com/sites/default/files/2026-12/RES-0045-26.pdf"
-  },
-  {
-   "id": "retencion-salarios-65-uvt-ley-2646",
-   "fecha": "2026-12-28",
-   "tema": "Tributaria",
-   "titulo": "Retención de salarios: empezará desde 65 UVT y no desde 95",
-   "resumen": "La Ley 2646 crea un tramo nuevo en la tabla de retención en la fuente. A más trabajadores les descontarán retención cada mes.",
-   "cambio": "La base mensual que pase de 65 y hasta 95 UVT tendrá una tarifa del 9 % sobre lo que exceda de 65 UVT. En los tramos siguientes también sube el valor que se descuenta.",
-   "afecta": "A trabajadores cuya base de retención pasa de 65 UVT al mes y a quienes liquidan nómina. La base no es el salario completo: primero se restan aportes, deducciones y rentas exentas.",
-   "hacer": "Identifica a los trabajadores con base entre 65 y 95 UVT, que en 2027 son $3.618.745 y $5.288.935. Antes de cambiar la tabla en la nómina de enero, confirma que la ley ya esté publicada en el Diario Oficial.",
-   "fuente": "Presidencia, Ley 2646 de 2026, artículo 53",
-   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
   },
   {
    "id": "regimen-simple-tope-130000-uvt-2027",
