@@ -1,6 +1,43 @@
 {
- "actualizado": "2026-12-31",
+ "actualizado": "2027-01-02",
  "noticias": [
+  {
+   "id": "ley-2646-rescate-economico-sancionada",
+   "fecha": "2026-12-24",
+   "tema": "Tributaria",
+   "destacada": true,
+   "titulo": "Ya es ley: el presidente sancionó la Ley de Rescate Económico",
+   "resumen": "La Ley 2646 de 2026 se firmó el 24 de diciembre. Cambia reglas de renta, IVA, retención en la fuente y aportes a seguridad social. Los cambios no empiezan todos el mismo día.",
+   "cambio": "Muchas medidas empiezan en enero de 2027, como las nuevas tarifas de aportes a salud. Otras llegan en mayo o en julio de 2027, y algunas en 2028 y 2029.",
+   "afecta": "A asalariados, independientes, empresas e inscritos en el Régimen Simple.",
+   "hacer": "No apliques todo de una vez. Revisa desde qué fecha rige cada cambio antes de tocar tu nómina, tus facturas o tus declaraciones.",
+   "fuente": "Presidencia, Ley 2646 de 2026",
+   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
+  },
+  {
+   "id": "iva-compras-exterior-200-dolares-2027",
+   "fecha": "2026-12-31",
+   "tema": "Tributaria",
+   "titulo": "Compras por internet en el exterior: la DIAN explica cómo se cobrará el IVA",
+   "resumen": "Desde el 1 de enero de 2027 se eliminó la norma que dejaba sin IVA algunas compras pequeñas traídas del exterior. La DIAN aclaró que ese cambio debe leerse junto con las demás reglas de IVA en importaciones.",
+   "cambio": "Las plataformas extranjeras tendrán que cobrar el IVA al momento del pago. Tendrán 12 meses para adaptarse, contados desde que la DIAN expida la resolución con el procedimiento. Mientras tanto, cuando haya IVA, se cobra al entrar el paquete al país.",
+   "afecta": "A quienes compran en tiendas virtuales del exterior y a los negocios que traen mercancía por envíos urgentes o correo.",
+   "hacer": "Antes de comprar, pregunta si el precio incluye el IVA y guarda el comprobante: si la plataforma ya lo cobró y quedó acreditado, no te lo deben cobrar otra vez. El arancel de hasta 200 dólares sigue en 0 % mientras el Gobierno no decida otra cosa.",
+   "fuente": "DIAN, comunicado de prensa 157 de 2026",
+   "enlace": "https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-157-2026.aspx"
+  },
+  {
+   "id": "alivio-ugpp-ley-2646-junio-2027",
+   "fecha": "2027-01-01",
+   "tema": "Laboral",
+   "titulo": "Deudas con la UGPP: también hay alivio hasta el 30 de junio de 2027",
+   "resumen": "El alivio de la Ley 2646 no es solo para deudas con la DIAN. También cubre aportes a seguridad social y parafiscales que la UGPP cobra por no pagar, pagar de menos o pagar tarde.",
+   "cambio": "Se paga todo el aporte, pero solo el 5 % de los intereses y el 5 % de la sanción. Los intereses de los aportes a pensión no tienen descuento.",
+   "afecta": "A empleadores e independientes con aportes en mora al 30 de septiembre de 2026, y a quienes deben devolver subsidios de nómina como el PAEF.",
+   "hacer": "Revisa si tienes requerimientos de la UGPP y calcula cuánto pagarías. Confirma con la entidad los requisitos antes de hacer la planilla.",
+   "fuente": "Presidencia, Ley 2646 de 2026, artículo 146",
+   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
+  },
   {
    "id": "aportes-salud-trabajadores-enero-2027",
    "fecha": "2026-12-31",
@@ -96,19 +133,6 @@
    "afecta": "A contratistas y a las empresas, entidades y personas obligadas a llevar contabilidad que los contratan. Con los demás contratantes es opcional, si el contratista lo pide.",
    "hacer": "Hasta marzo, sigue pagando tus aportes como hoy. Si contratas, prepara el proceso de pago: quien no haga el descuento responde por el aporte. El Gobierno debe reglamentar los detalles antes de abril.",
    "fuente": "Presidencia, Ley 2646 de 2026, artículo 161",
-   "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
-  },
-  {
-   "id": "ley-2646-rescate-economico-sancionada",
-   "fecha": "2026-12-24",
-   "tema": "Tributaria",
-   "destacada": true,
-   "titulo": "Ya es ley: el presidente sancionó la Ley de Rescate Económico",
-   "resumen": "La Ley 2646 de 2026 se firmó el 24 de diciembre. Cambia reglas de renta, IVA, retención en la fuente y aportes a seguridad social. Los cambios no empiezan todos el mismo día.",
-   "cambio": "Muchas medidas empiezan en enero de 2027, como el IVA del 19 % para compras del exterior de hasta 200 dólares. Otras llegan en mayo o en julio de 2027, y algunas en 2028 y 2029.",
-   "afecta": "A asalariados, independientes, empresas e inscritos en el Régimen Simple.",
-   "hacer": "No apliques todo de una vez. Revisa desde qué fecha rige cada cambio antes de tocar tu nómina, tus facturas o tus declaraciones.",
-   "fuente": "Presidencia, Ley 2646 de 2026",
    "enlace": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%20No.%202646%20DEL%2024%20DICIEMBRE%20DE%202026%201.pdf"
   },
   {
