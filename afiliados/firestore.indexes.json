@@ -1,0 +1,6 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "partes", "fieldPath": "datos", "indexes": [] }
+  ]
+}
